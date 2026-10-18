@@ -81,14 +81,11 @@ end
 - `statix` - Nix linting
 
 **LSP keybindings** (set on LspAttach):
-- `gd` - Go to definition
-- `gr` - Go to references
-- `gI` - Go to implementation
+- `gd` - Go to definition (Telescope)
+- `grr` / `gri` / `grt` - References / implementation / type definition (Telescope, overriding the built-ins)
 - `gD` - Go to declaration
-- `<leader>D` - Type definition
-- `<leader>ds` - Document symbols
-- `<leader>rn` - Rename symbol
-- `<leader>ca` - Code action
+- `grn` / `gra` / `K` - Rename / code action / hover (Neovim built-ins)
+- `<leader>ds` / `<leader>ws` - Document / workspace symbols
 - `<leader>th` - Toggle inlay hints
 
 **Completion sources** (blink.cmp, `sources.default`): lsp, copilot, snippets (friendly-snippets via `vim.snippet`), path, buffer. Accept with `<Tab>`/`<C-y>`; `<C-l>`/`<C-h>` jump between snippet placeholders.
