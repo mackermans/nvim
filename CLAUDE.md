@@ -102,9 +102,11 @@ end
 5. buffer
 
 **Treesitter text objects:** Extensive keybindings in `syntax.lua`:
-- Movement: `]f/[f` (function), `]m/[m` (method), `]c/[c` (class)
-- Selection: `<CR>` init, `]/[` expand/shrink, `grc` reset to scope
-- Text objects: `af/if` (function), `ac/ic` (class), `aa/ia` (parameter)
+- Movement: `]f/[f` (function call), `]m/[m` (method/function), `]c/[c` (class)
+- Selection: Neovim's built-in `an`/`in` (visual mode) expand/shrink by treesitter node
+- Text objects: `am/im` (function), `af/if` (call), `ac/ic` (class), `aa/ia` (parameter)
+
+**Treesitter setup:** Uses nvim-treesitter's `main` branch (master is incompatible with Neovim 0.12). Highlighting and indent are enabled per buffer in a `FileType` autocmd, which auto-installs missing parsers. Installing parsers requires the `tree-sitter` CLI (0.26.1+).
 
 ## Important Implementation Details
 
