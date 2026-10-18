@@ -14,9 +14,10 @@ This is a Neovim configuration using **lazy.nvim** as the plugin manager with a 
 **Plugin Organization:** All plugins are modularized in `lua/batman/plugins/` by category:
 - `lsp.lua` - LSP configuration using lspconfig (servers installed via nix)
 - `completion.lua` - blink.cmp with Copilot integration (blink-copilot)
-- `editor.lua` - Telescope, mini.files, grug-far, treesj, trouble, which-key
+- `snacks.lua` - snacks.nvim: picker, explorer, notifier, indent guides, scope, words (LSP reference highlights), gitbrowse, bufdelete, input, bigfile, quickfile
+- `editor.lua` - grug-far, treesj, todo-comments, mini.surround, trouble, which-key
 - `syntax.lua` - Treesitter configuration with text objects
-- `git.lua` - Gitsigns, git-blame, hunk.nvim
+- `git.lua` - Gitsigns, hunk.nvim
 - `interface.lua` - Bufferline, mini.statusline, noice
 - `formatting.lua` - conform.nvim (stylua, prettier)
 - `lint.lua` - nvim-lint (actionlint, markdownlint, statix)
@@ -67,7 +68,7 @@ end
 - `<leader>d` - [D]ocument/diagnostics
 - `<leader>g` - [G]it operations
 - `<leader>h` - Git [H]unk operations
-- `<leader>s` - [S]earch (Telescope)
+- `<leader>s` - [S]earch (snacks picker)
 - `<leader>t` - [T]oggle (blame, inlay hints)
 
 **Plugin loading strategy:** Uses lazy.nvim's `event`, `cmd`, `keys` for lazy loading. Most plugins use `VeryLazy` event.
@@ -81,12 +82,13 @@ end
 - `statix` - Nix linting
 
 **LSP keybindings** (set on LspAttach):
-- `gd` - Go to definition (Telescope)
-- `grr` / `gri` / `grt` - References / implementation / type definition (Telescope, overriding the built-ins)
+- `gd` - Go to definition (snacks picker)
+- `grr` / `gri` / `grt` - References / implementation / type definition (snacks picker, overriding the built-ins)
 - `gD` - Go to declaration
 - `grn` / `gra` / `K` - Rename / code action / hover (Neovim built-ins)
 - `<leader>ds` / `<leader>ws` - Document / workspace symbols
-- `<leader>th` - Toggle inlay hints
+- `<leader>th` - Toggle inlay hints (`Snacks.toggle`)
+- `]]` / `[[` - Jump to next / previous reference of the word under the cursor (`Snacks.words`)
 
 **Completion sources** (blink.cmp, `sources.default`): lsp, copilot, snippets (friendly-snippets via `vim.snippet`), path, buffer. Accept with `<Tab>`/`<C-y>`; `<C-l>`/`<C-h>` jump between snippet placeholders.
 
@@ -94,6 +96,7 @@ end
 - Movement: `]f/[f` (function call), `]m/[m` (method/function), `]c/[c` (class)
 - Selection: Neovim's built-in `an`/`in` (visual mode) expand/shrink by treesitter node
 - Text objects: `am/im` (function), `af/if` (call), `ac/ic` (class), `aa/ia` (parameter)
+- `ii`/`ai` and `[i`/`]i` belong to `Snacks.scope` (indent scope), not treesitter
 
 **Treesitter setup:** Uses nvim-treesitter's `main` branch (master is incompatible with Neovim 0.12). Highlighting and indent are enabled per buffer in a `FileType` autocmd, which auto-installs missing parsers. Installing parsers requires the `tree-sitter` CLI (0.26.1+).
 

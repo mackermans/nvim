@@ -19,7 +19,6 @@ vim.api.nvim_create_autocmd('FileType', {
     'grug-far',
     'help',
     'lspinfo',
-    'notify',
     'qf',
     'spectre_panel',
     'startuptime',

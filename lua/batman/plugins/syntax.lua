@@ -41,51 +41,6 @@ return {
     },
   },
 
-  -- Indentation guides
-  {
-    'lukas-reineke/indent-blankline.nvim',
-    event = 'VeryLazy',
-    main = 'ibl',
-    config = function()
-      local api = vim.api
-
-      local exclude_ft = { 'help', 'git', 'markdown', 'snippets', 'text', 'gitconfig', 'alpha', 'dashboard' }
-
-      require('ibl').setup {
-        indent = {
-          -- -- U+2502 may also be a good choice, it will be on the middle of cursor.
-          -- -- U+250A is also a good choice
-          char = '▏',
-        },
-        scope = {
-          show_start = false,
-          show_end = false,
-        },
-        exclude = {
-          filetypes = exclude_ft,
-          buftypes = { 'terminal' },
-        },
-      }
-
-      local gid = api.nvim_create_augroup('indent_blankline', { clear = true })
-      api.nvim_create_autocmd('InsertEnter', {
-        pattern = '*',
-        group = gid,
-        command = 'IBLDisable',
-      })
-
-      api.nvim_create_autocmd('InsertLeave', {
-        pattern = '*',
-        group = gid,
-        callback = function()
-          if not vim.tbl_contains(exclude_ft, vim.bo.filetype) then
-            vim.cmd [[IBLEnable]]
-          end
-        end,
-      })
-    end,
-  },
-
   -- Highlight, edit, and navigate code
   {
     'nvim-treesitter/nvim-treesitter',
@@ -185,9 +140,6 @@ return {
         ['aa'] = { '@parameter.outer', 'Select outer part of a parameter/argument' },
         ['ia'] = { '@parameter.inner', 'Select inner part of a parameter/argument' },
 
-        ['ai'] = { '@conditional.outer', 'Select outer part of a conditional' },
-        ['ii'] = { '@conditional.inner', 'Select inner part of a conditional' },
-
         ['al'] = { '@loop.outer', 'Select outer part of a loop' },
         ['il'] = { '@loop.inner', 'Select inner part of a loop' },
 
@@ -211,7 +163,6 @@ return {
           [']f'] = { '@call.outer', 'Next function call start' },
           [']m'] = { '@function.outer', 'Next method/function def start' },
           [']c'] = { '@class.outer', 'Next class start' },
-          [']i'] = { '@conditional.outer', 'Next conditional start' },
           [']l'] = { '@loop.outer', 'Next loop start' },
           [']s'] = { '@local.scope', 'Next scope', 'locals' },
           [']z'] = { '@fold', 'Next fold', 'folds' },
@@ -220,21 +171,18 @@ return {
           [']F'] = { '@call.outer', 'Next function call end' },
           [']M'] = { '@function.outer', 'Next method/function def end' },
           [']C'] = { '@class.outer', 'Next class end' },
-          [']I'] = { '@conditional.outer', 'Next conditional end' },
           [']L'] = { '@loop.outer', 'Next loop end' },
         },
         goto_previous_start = {
           ['[f'] = { '@call.outer', 'Prev function call start' },
           ['[m'] = { '@function.outer', 'Prev method/function def start' },
           ['[c'] = { '@class.outer', 'Prev class start' },
-          ['[i'] = { '@conditional.outer', 'Prev conditional start' },
           ['[l'] = { '@loop.outer', 'Prev loop start' },
         },
         goto_previous_end = {
           ['[F'] = { '@call.outer', 'Prev function call end' },
           ['[M'] = { '@function.outer', 'Prev method/function def end' },
           ['[C'] = { '@class.outer', 'Prev class end' },
-          ['[I'] = { '@conditional.outer', 'Prev conditional end' },
           ['[L'] = { '@loop.outer', 'Prev loop end' },
         },
       }
