@@ -9,7 +9,7 @@ return {
         require('conform').format { async = true }
       end,
       mode = '',
-      desc = '[C]ode [F]ormat buffer',
+      desc = 'Format buffer',
     },
   },
   ---@module "conform"

@@ -41,8 +41,8 @@ return {
           map('gri', Snacks.picker.lsp_implementations, '[G]oto [I]mplementation')
           map('grt', Snacks.picker.lsp_type_definitions, '[G]oto [T]ype Definition')
           map('gD', vim.lsp.buf.declaration, '[G]oto [D]eclaration')
-          map('<leader>ds', Snacks.picker.lsp_symbols, '[D]ocument [S]ymbols')
-          map('<leader>ws', Snacks.picker.lsp_workspace_symbols, '[W]orkspace [S]ymbols')
+          map('<leader>ss', Snacks.picker.lsp_symbols, 'Document symbols')
+          map('<leader>sS', Snacks.picker.lsp_workspace_symbols, 'Workspace symbols')
         end,
       })
 

@@ -195,10 +195,10 @@ return {
       end
 
       local swaps = {
-        ['<leader>na'] = { 'swap_next', '@parameter.inner', 'Swap parameter with next' },
-        ['<leader>nm'] = { 'swap_next', '@function.outer', 'Swap function with next' },
-        ['<leader>pa'] = { 'swap_previous', '@parameter.inner', 'Swap parameter with previous' },
-        ['<leader>pm'] = { 'swap_previous', '@function.outer', 'Swap function with previous' },
+        ['<leader>cxa'] = { 'swap_next', '@parameter.inner', 'Parameter with next' },
+        ['<leader>cxm'] = { 'swap_next', '@function.outer', 'Function with next' },
+        ['<leader>cxA'] = { 'swap_previous', '@parameter.inner', 'Parameter with previous' },
+        ['<leader>cxM'] = { 'swap_previous', '@function.outer', 'Function with previous' },
       }
       for lhs, spec in pairs(swaps) do
         vim.keymap.set('n', lhs, function()

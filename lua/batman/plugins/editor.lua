@@ -6,7 +6,7 @@ return {
   {
     'Wansmer/treesj',
     keys = {
-      { '<leader>j', '<CMD>TSJToggle<CR>', desc = 'Toggle Treesitter Join' },
+      { '<leader>cj', '<CMD>TSJToggle<CR>', desc = 'Join / split block' },
     },
     dependencies = { 'nvim-treesitter/nvim-treesitter' },
     opts = { use_default_keymaps = false },
@@ -33,7 +33,7 @@ return {
           }
         end,
         mode = { 'n', 'v' },
-        desc = '[S]earch and [R]eplace',
+        desc = 'Search and replace',
       },
     },
   },
@@ -103,14 +103,13 @@ return {
 
       -- Document existing key chains
       require('which-key').add {
-        { '<leader>b', group = '[B]uffer' },
-        { '<leader>c', group = '[C]ode' },
-        { '<leader>d', group = '[D]ocument' },
-        { '<leader>s', group = '[S]earch' },
-        { '<leader>w', group = '[W]orkspace' },
-        { '<leader>t', group = '[T]oggle' },
-        { '<leader>h', group = 'Git [H]unk', mode = { 'n', 'v' } },
-        { '<leader>x', group = 'Quickfi[x] / Diagnostics' },
+        { '<leader>b', group = 'Buffer' },
+        { '<leader>c', group = 'Code', mode = { 'n', 'x' } },
+        { '<leader>cx', group = 'Swap' },
+        { '<leader>g', group = 'Git', mode = { 'n', 'x' } },
+        { '<leader>s', group = 'Search', mode = { 'n', 'x' } },
+        { '<leader>t', group = 'Toggle' },
+        { '<leader>x', group = 'Diagnostics / Quickfix' },
       }
     end,
   },

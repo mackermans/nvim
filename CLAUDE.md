@@ -62,14 +62,16 @@ end
 
 **Leader key:** `<space>` (both mapleader and maplocalleader)
 
-**Keymap groups (which-key):**
-- `<leader>b` - [B]uffer operations
-- `<leader>c` - [C]ode actions (format, rename, actions)
-- `<leader>d` - [D]ocument/diagnostics
-- `<leader>g` - [G]it operations
-- `<leader>h` - Git [H]unk operations
-- `<leader>s` - [S]earch (snacks picker)
-- `<leader>t` - [T]oggle (blame, inlay hints)
+**Keymap groups (which-key, defined in `editor.lua`):**
+- `<leader>b` - Buffer
+- `<leader>c` - Code (format, join/split, Trouble symbols/LSP); `<leader>cx` - Swap (treesitter)
+- `<leader>g` - Git (hunks via gitsigns, copy URL via `Snacks.gitbrowse`)
+- `<leader>s` - Search (snacks picker; `ss`/`sS` = LSP document/workspace symbols, `sr` = grug-far)
+- `<leader>t` - Toggle (git blame, inlay hints)
+- `<leader>x` - Diagnostics / Quickfix (Trouble)
+- Top-level: `<leader><leader>` buffers, `<leader>/` search buffer, `<leader>e` explorer, `<leader>l` Lazy
+
+Keep descriptions short and plain (no `[X]` mnemonics); which-key already shows the group name.
 
 **Plugin loading strategy:** Uses lazy.nvim's `event`, `cmd`, `keys` for lazy loading. Most plugins use `VeryLazy` event.
 
@@ -86,7 +88,7 @@ end
 - `grr` / `gri` / `grt` - References / implementation / type definition (snacks picker, overriding the built-ins)
 - `gD` - Go to declaration
 - `grn` / `gra` / `K` - Rename / code action / hover (Neovim built-ins)
-- `<leader>ds` / `<leader>ws` - Document / workspace symbols
+- `<leader>ss` / `<leader>sS` - Document / workspace symbols
 - `<leader>th` - Toggle inlay hints (`Snacks.toggle`)
 - `]]` / `[[` - Jump to next / previous reference of the word under the cursor (`Snacks.words`)
 

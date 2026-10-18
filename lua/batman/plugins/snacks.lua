@@ -33,35 +33,35 @@ return {
         function()
           Snacks.picker.help()
         end,
-        desc = '[S]earch [H]elp',
+        desc = 'Help',
       },
       {
         '<leader>sk',
         function()
           Snacks.picker.keymaps()
         end,
-        desc = '[S]earch [K]eymaps',
+        desc = 'Keymaps',
       },
       {
         '<leader>sf',
         function()
           Snacks.picker.files()
         end,
-        desc = '[S]earch [F]iles',
+        desc = 'Files',
       },
       {
-        '<leader>ss',
+        '<leader>sp',
         function()
           Snacks.picker.pickers()
         end,
-        desc = '[S]earch [S]elect Picker',
+        desc = 'Pickers',
       },
       {
         '<leader>sw',
         function()
           Snacks.picker.grep_word()
         end,
-        desc = '[S]earch current [W]ord',
+        desc = 'Word / selection',
         mode = { 'n', 'x' },
       },
       {
@@ -69,56 +69,56 @@ return {
         function()
           Snacks.picker.grep()
         end,
-        desc = '[S]earch by [G]rep',
+        desc = 'Grep',
       },
       {
         '<leader>sd',
         function()
           Snacks.picker.diagnostics()
         end,
-        desc = '[S]earch [D]iagnostics',
+        desc = 'Diagnostics',
       },
       {
         '<leader>sR',
         function()
           Snacks.picker.resume()
         end,
-        desc = '[S]earch [R]esume',
+        desc = 'Resume last search',
       },
       {
         '<leader>s.',
         function()
           Snacks.picker.recent()
         end,
-        desc = '[S]earch Recent Files ("." for repeat)',
+        desc = 'Recent files',
       },
       {
         '<leader>sn',
         function()
           Snacks.picker.files { cwd = vim.fn.stdpath 'config' }
         end,
-        desc = '[S]earch [N]eovim files',
+        desc = 'Neovim config files',
       },
       {
         '<leader>s/',
         function()
           Snacks.picker.grep_buffers()
         end,
-        desc = '[S]earch [/] in Open Files',
+        desc = 'Grep open buffers',
       },
       {
         '<leader>/',
         function()
           Snacks.picker.lines()
         end,
-        desc = '[/] Fuzzily search in current buffer',
+        desc = 'Search current buffer',
       },
       {
         '<leader><leader>',
         function()
           Snacks.picker.buffers()
         end,
-        desc = '[ ] Find existing buffers',
+        desc = 'Buffers',
       },
 
       -- Files and buffers
@@ -127,14 +127,14 @@ return {
         function()
           Snacks.explorer()
         end,
-        desc = '[E]xplore',
+        desc = 'File explorer',
       },
       {
         '<leader>bd',
         function()
           Snacks.bufdelete()
         end,
-        desc = '[B]uffer [D]elete',
+        desc = 'Delete buffer',
       },
 
       -- Git
@@ -143,7 +143,7 @@ return {
         function()
           Snacks.gitbrowse()
         end,
-        desc = 'Copy Git File URL',
+        desc = 'Copy file URL',
         mode = { 'n', 'v' },
       },
 
