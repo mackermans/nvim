@@ -20,7 +20,7 @@ This is a Neovim configuration using **lazy.nvim** as the plugin manager with a 
 - `interface.lua` - Bufferline, mini.statusline, noice
 - `formatting.lua` - conform.nvim (stylua, prettier)
 - `lint.lua` - nvim-lint (actionlint, markdownlint, statix)
-- `ai.lua` - Copilot, claude-code.nvim, avante.nvim
+- `ai.lua` - Copilot
 - `colorscheme.lua` - tokyonight theme
 
 Each plugin file returns a table (or array of tables) with lazy.nvim plugin specs.
@@ -107,10 +107,7 @@ end
 
 **Linting triggers:** Auto-runs on `BufEnter`, `BufWritePost`, `InsertLeave` (see `lint.lua:15-20`).
 
-**AI tools:** Three AI integrations configured:
-- `copilot.lua` - GitHub Copilot (suggestions/panel disabled, only a blink.cmp source)
-- `claude-code.nvim` - Claude Code integration (recently added)
-- `avante.nvim` - Claude/Copilot chat interface
+**AI tools:** `copilot.lua` - GitHub Copilot (suggestions/panel disabled, only a blink.cmp source)
 
 ## Adding New Plugins
 
