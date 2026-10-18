@@ -76,7 +76,7 @@ end
 - `eslint` - ESLint with format on save
 - `jsonls` - JSON with schemastore integration
 - `lua_ls` - Lua with Neovim API awareness (lazydev.nvim)
-- `vtsls` - TypeScript/JavaScript (replaces tsserver)
+- `tsc` - TypeScript/JavaScript via TypeScript 7's native `tsc --lsp` (uses the project's `node_modules/.bin/tsc`)
 - `yamlls` - YAML with schemastore
 - `statix` - Nix linting
 

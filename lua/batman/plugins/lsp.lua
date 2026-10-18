@@ -128,27 +128,17 @@ return {
 
       vim.lsp.config('statix', {})
 
-      vim.lsp.config('vtsls', {
-        init_options = {
-          preferences = {
-            -- includeInlayParameterNameHints = 'all',
-            -- includeInlayParameterNameHintsWhenArgumentMatchesName = true,
-            -- includeInlayFunctionParameterTypeHints = true,
-            -- includeInlayVariableTypeHints = true,
-            -- includeInlayPropertyDeclarationTypeHints = true,
-            -- includeInlayFunctionLikeReturnTypeHints = true,
-            -- includeInlayEnumMemberValueHints = true,
-            importModuleSpecifierPreference = 'non-relative',
-          },
-        },
+      -- TypeScript 7 native language server (`tsc --lsp`)
+      vim.lsp.config('tsc', {
         on_attach = function(client, bufnr)
           client.server_capabilities.documentFormattingProvider = false
           client.server_capabilities.documentRangeFormattingProvider = false
         end,
-        ---@diagnostic disable-next-line: missing-fields
         settings = {
-          completions = {
-            completeFunctionCalls = true,
+          ['js/ts'] = {
+            preferences = {
+              importModuleSpecifier = 'non-relative',
+            },
           },
         },
       })
@@ -169,7 +159,7 @@ return {
       })
 
       -- Servers are installed via nix (~/.dotfiles/users/batman/home.nix)
-      vim.lsp.enable { 'eslint', 'jsonls', 'lua_ls', 'statix', 'vtsls', 'yamlls' }
+      vim.lsp.enable { 'eslint', 'jsonls', 'lua_ls', 'statix', 'tsc', 'yamlls' }
     end,
   },
 }
