@@ -17,7 +17,7 @@ This is a Neovim configuration using **lazy.nvim** as the plugin manager with a 
 - `editor.lua` - Telescope, mini.files, grug-far, treesj, trouble, which-key
 - `syntax.lua` - Treesitter configuration with text objects
 - `git.lua` - Gitsigns, git-blame, hunk.nvim
-- `interface.lua` - Bufferline, edgy, mini.statusline, noice
+- `interface.lua` - Bufferline, mini.statusline, noice
 - `formatting.lua` - conform.nvim (stylua, prettier)
 - `lint.lua` - nvim-lint (actionlint, markdownlint, statix)
 - `ai.lua` - Copilot, claude-code.nvim, avante.nvim
@@ -71,7 +71,7 @@ end
 - `<leader>g` - [G]it operations
 - `<leader>h` - Git [H]unk operations
 - `<leader>s` - [S]earch (Telescope)
-- `<leader>t` - [T]oggle (blame, diagnostics, terminal)
+- `<leader>t` - [T]oggle (blame, inlay hints)
 
 **Plugin loading strategy:** Uses lazy.nvim's `event`, `cmd`, `keys` for lazy loading. Most plugins use `VeryLazy` event.
 
@@ -117,8 +117,6 @@ end
 **Format on save:** Handled by conform.nvim with LSP fallback and 1s timeout (see `formatting.lua:23-30`).
 
 **Linting triggers:** Auto-runs on `BufEnter`, `BufWritePost`, `InsertLeave` (see `lint.lua:15-20`).
-
-**Terminal integration:** flatten.nvim allows opening files from `:term` and external terminals (Wezterm, Kitty) in the current Neovim instance.
 
 **AI tools:** Three AI integrations configured:
 - `copilot.lua` - GitHub Copilot (suggestions/panel disabled, only cmp source)

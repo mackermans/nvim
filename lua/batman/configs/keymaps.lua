@@ -38,10 +38,10 @@ vim.keymap.set('n', '<leader>bd', '<cmd>bdel<cr>', { desc = '[B]uffer [D]elete' 
 
 -- Diagnostic floating window
 vim.keymap.set('n', '[d', function()
-  vim.diagnostic.goto_prev()
+  vim.diagnostic.jump { count = -1, float = true }
 end, { desc = 'Jump to previous diagnostic' })
 vim.keymap.set('n', ']d', function()
-  vim.diagnostic.goto_next()
+  vim.diagnostic.jump { count = 1, float = true }
 end, { desc = 'Jump to next diagnostic' })
 
 -- Remap j and k to move by visual lines (including wrapped) when used without

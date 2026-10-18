@@ -1,18 +1,4 @@
 return {
-  -- Run tsc in your Neovim and see the results in the quickfix list
-  {
-    'dmmulroy/tsc.nvim',
-    config = function()
-      require('tsc').setup {
-        pretty_errors = false,
-        use_trouble_qflist = true,
-      }
-    end,
-    keys = {
-      { '<leader>ct', '<cmd>TSC<cr>', desc = '[C]heck TypeScript [T]ypes', ft = { 'typescript', 'typescriptreact' } },
-    },
-  },
-
   -- LSP Configuration & Plugins
   {
     'neovim/nvim-lspconfig',
@@ -34,11 +20,10 @@ return {
         opts = {
           library = {
             -- Load luvit types when the `vim.uv` word is found
-            { path = 'luvit-meta/library', words = { 'vim%.uv' } },
+            { path = '${3rd}/luv/library', words = { 'vim%.uv' } },
           },
         },
       },
-      { 'Bilal2453/luvit-meta', lazy = true },
 
       -- JSON schema store
       'b0o/schemastore.nvim',
@@ -132,8 +117,6 @@ return {
           },
         },
       })
-
-      local lspconfig = require 'lspconfig'
 
       vim.lsp.config('lua_ls', {
         settings = {

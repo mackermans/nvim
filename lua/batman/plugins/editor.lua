@@ -2,16 +2,6 @@ return {
   -- Detect tabstop and shiftwidth automatically
   'tpope/vim-sleuth',
 
-  -- Floating terminal
-  {
-    'akinsho/toggleterm.nvim',
-    version = '*',
-    config = true,
-    keys = {
-      { '<leader>tt', '<CMD>ToggleTerm<CR>', desc = 'Toggle Terminal' },
-    },
-  },
-
   -- Expand/collapse code blocks
   {
     'Wansmer/treesj',
@@ -54,25 +44,6 @@ return {
     event = 'VimEnter',
     dependencies = { 'nvim-lua/plenary.nvim' },
     opts = { signs = false },
-  },
-
-  -- Incremental rename
-  {
-    'smjonas/inc-rename.nvim',
-    config = function()
-      require('inc_rename').setup {}
-    end,
-    keys = {
-      {
-        '<leader>cr',
-        function()
-          return ':IncRename ' .. vim.fn.expand '<cword>'
-        end,
-        desc = 'LSP: [C]ode [R]ename',
-        mode = 'n',
-        expr = true,
-      },
-    },
   },
 
   -- File explorer
@@ -136,24 +107,6 @@ return {
         desc = 'Quickfix List (Trouble)',
       },
     },
-  },
-
-  -- Seamless Tmux/Nvim pane navigation
-  {
-    'alexghergh/nvim-tmux-navigation',
-    config = function()
-      require('nvim-tmux-navigation').setup {
-        disable_when_zoomed = true, -- defaults to false
-        keybindings = {
-          left = '<C-h>',
-          down = '<C-j>',
-          up = '<C-k>',
-          right = '<C-l>',
-          last_active = '<C-\\>',
-          next = '<C-Space>',
-        },
-      }
-    end,
   },
 
   -- Shows pending keybinds

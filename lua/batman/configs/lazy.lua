@@ -14,10 +14,6 @@ vim.opt.rtp:prepend(lazypath)
 require('lazy').setup {
   spec = {
     -- import plugins
-    -- require 'kickstart.plugins.debug',
-    -- require 'kickstart.plugins.indent_line',
-    -- require 'kickstart.plugins.lint',
-    -- require 'kickstart.plugins.autopairs',
     { import = 'batman.plugins' },
   },
 
@@ -28,7 +24,7 @@ require('lazy').setup {
     -- install missing plugins at startup
     missing = true,
     -- apply existing colorscheme before plugin installation at startup
-    colorscheme = { 'catppuccin', 'tokyonight-night' },
+    colorscheme = { 'tokyonight-night' },
   },
 
   -- customize icons
