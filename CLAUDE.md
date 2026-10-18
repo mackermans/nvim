@@ -14,7 +14,7 @@ This is a Neovim configuration using **lazy.nvim** as the plugin manager with a 
 **Plugin Organization:** All plugins are modularized in `lua/batman/plugins/` by category:
 - `lsp.lua` - LSP configuration using lspconfig (servers installed via nix)
 - `completion.lua` - blink.cmp with Copilot integration (blink-copilot)
-- `snacks.lua` - snacks.nvim: picker, explorer, notifier, indent guides, scope, words (LSP reference highlights), gitbrowse, bufdelete, input, bigfile, quickfile
+- `snacks.lua` - snacks.nvim: picker, explorer, notifier, dashboard, statuscolumn, indent guides, scope, scroll, words (LSP reference highlights), gitbrowse, lazygit, terminal, scratch, zen/dim, bufdelete, input, bigfile, quickfile
 - `editor.lua` - grug-far, treesj, todo-comments, mini.surround, trouble, which-key
 - `syntax.lua` - Treesitter configuration with text objects
 - `git.lua` - Gitsigns, hunk.nvim
@@ -65,11 +65,11 @@ end
 **Keymap groups (which-key, defined in `editor.lua`):**
 - `<leader>b` - Buffer
 - `<leader>c` - Code (format, join/split, Trouble symbols/LSP); `<leader>cx` - Swap (treesitter)
-- `<leader>g` - Git (hunks via gitsigns, copy URL via `Snacks.gitbrowse`)
+- `<leader>g` - Git (hunks via gitsigns, copy URL via `Snacks.gitbrowse`, `gg` lazygit)
 - `<leader>s` - Search (snacks picker; `ss`/`sS` = LSP document/workspace symbols, `sr` = grug-far)
-- `<leader>t` - Toggle (git blame, inlay hints)
+- `<leader>t` - Toggle (git blame, inlay hints, dim, smooth scroll, zen)
 - `<leader>x` - Diagnostics / Quickfix (Trouble)
-- Top-level: `<leader><leader>` buffers, `<leader>/` search buffer, `<leader>e` explorer, `<leader>l` Lazy
+- Top-level: `<leader><leader>` buffers, `<leader>/` search buffer, `<leader>e` explorer, `<leader>.` scratch buffer, `<leader>l` Lazy; `<C-/>` toggles a terminal
 
 Keep descriptions short and plain (no `[X]` mnemonics); which-key already shows the group name.
 

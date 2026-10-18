@@ -8,6 +8,7 @@ return {
     ---@type snacks.Config
     opts = {
       bigfile = { enabled = true },
+      dashboard = { enabled = true },
       explorer = { enabled = true },
       gitbrowse = {
         notify = false,
@@ -24,6 +25,8 @@ return {
       picker = { enabled = true },
       quickfile = { enabled = true },
       scope = { enabled = true },
+      scroll = { enabled = true },
+      statuscolumn = { enabled = true },
       words = { enabled = true },
     },
     keys = {
@@ -137,7 +140,22 @@ return {
         desc = 'Delete buffer',
       },
 
+      {
+        '<leader>sN',
+        function()
+          Snacks.picker.notifications()
+        end,
+        desc = 'Notification history',
+      },
+
       -- Git
+      {
+        '<leader>gg',
+        function()
+          Snacks.lazygit()
+        end,
+        desc = 'Lazygit',
+      },
       {
         '<leader>gy',
         function()
@@ -145,6 +163,31 @@ return {
         end,
         desc = 'Copy file URL',
         mode = { 'n', 'v' },
+      },
+
+      -- Terminal and scratch buffer
+      {
+        '<c-/>',
+        function()
+          Snacks.terminal()
+        end,
+        desc = 'Toggle terminal',
+        mode = { 'n', 't' },
+      },
+      {
+        '<c-_>', -- what most terminals send for <c-/>
+        function()
+          Snacks.terminal()
+        end,
+        desc = 'which_key_ignore',
+        mode = { 'n', 't' },
+      },
+      {
+        '<leader>.',
+        function()
+          Snacks.scratch()
+        end,
+        desc = 'Scratch buffer',
       },
 
       -- Jump between LSP references of the word under the cursor
@@ -168,6 +211,9 @@ return {
         pattern = 'VeryLazy',
         callback = function()
           Snacks.toggle.inlay_hints():map '<leader>th'
+          Snacks.toggle.dim():map '<leader>td'
+          Snacks.toggle.scroll():map '<leader>ts'
+          Snacks.toggle.zen():map '<leader>tz'
         end,
       })
     end,
