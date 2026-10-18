@@ -12,8 +12,8 @@ This is a Neovim configuration using **lazy.nvim** as the plugin manager with a 
 5. `batman.configs.lazy` - Plugin manager bootstrap and plugin loading
 
 **Plugin Organization:** All plugins are modularized in `lua/batman/plugins/` by category:
-- `lsp.lua` - LSP configuration using mason and lspconfig
-- `completion.lua` - nvim-cmp with Copilot integration
+- `lsp.lua` - LSP configuration using lspconfig (servers installed via nix)
+- `completion.lua` - blink.cmp with Copilot integration (blink-copilot)
 - `editor.lua` - Telescope, mini.files, grug-far, treesj, trouble, which-key
 - `syntax.lua` - Treesitter configuration with text objects
 - `git.lua` - Gitsigns, git-blame, hunk.nvim
@@ -44,10 +44,7 @@ stylua lua/
 :Lazy clean    # Remove unused plugins
 ```
 
-**LSP/Tool installation:**
-```
-:Mason         # Open Mason UI to manage LSP servers and tools
-```
+**LSP/Tool installation:** LSP servers, formatters and linters are installed via nix in `~/.dotfiles/users/batman/home.nix` (no Mason).
 
 **Linting/Formatting from command line:**
 - Lua formatting uses `.stylua.toml` (2 spaces, 160 col width, single quotes)
@@ -94,12 +91,7 @@ end
 - `<leader>ca` - Code action
 - `<leader>th` - Toggle inlay hints
 
-**Completion sources priority:**
-1. Copilot (group_index = 2)
-2. nvim-lsp
-3. luasnip
-4. path
-5. buffer
+**Completion sources** (blink.cmp, `sources.default`): lsp, copilot, snippets (friendly-snippets via `vim.snippet`), path, buffer. Accept with `<Tab>`/`<C-y>`; `<C-l>`/`<C-h>` jump between snippet placeholders.
 
 **Treesitter text objects:** Extensive keybindings in `syntax.lua`:
 - Movement: `]f/[f` (function call), `]m/[m` (method/function), `]c/[c` (class)
@@ -119,7 +111,7 @@ end
 **Linting triggers:** Auto-runs on `BufEnter`, `BufWritePost`, `InsertLeave` (see `lint.lua:15-20`).
 
 **AI tools:** Three AI integrations configured:
-- `copilot.lua` - GitHub Copilot (suggestions/panel disabled, only cmp source)
+- `copilot.lua` - GitHub Copilot (suggestions/panel disabled, only a blink.cmp source)
 - `claude-code.nvim` - Claude Code integration (recently added)
 - `avante.nvim` - Claude/Copilot chat interface
 
@@ -144,16 +136,16 @@ end
 
 ## Adding LSP Servers
 
-1. Add server name to `mason-tool-installer` in `lsp.lua:23`
-2. Add server-specific config in the LSP setup loop (see `lsp.lua:114-174`)
-3. Restart Neovim to auto-install via mason-tool-installer
+1. Install the server binary via nix (`~/.dotfiles/users/batman/home.nix`)
+2. Add server-specific config with `vim.lsp.config('<name>', {...})` in `lsp.lua` (optional, lspconfig provides defaults)
+3. Add the server name to the `vim.lsp.enable { ... }` list at the end of `lsp.lua`
 
 ## Adding Formatters/Linters
 
 **Formatter (conform.nvim):**
-1. Add to `formatters_by_ft` in `formatting.lua:9-16`
-2. Add tool name to mason-tool-installer in `lsp.lua:23`
+1. Add to `formatters_by_ft` in `formatting.lua`
+2. Install the tool via nix
 
 **Linter (nvim-lint):**
-1. Add to `linters_by_ft` in `lint.lua:7-11`
-2. Add tool name to mason-tool-installer in `lsp.lua:23`
+1. Add to `linters_by_ft` in `lint.lua`
+2. Install the tool via nix
