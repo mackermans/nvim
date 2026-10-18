@@ -20,6 +20,9 @@ require('lazy').setup {
   -- automatically check for plugin updates
   checker = { enabled = true },
 
+  -- no plugins require luarocks
+  rocks = { enabled = false },
+
   install = {
     -- install missing plugins at startup
     missing = true,
