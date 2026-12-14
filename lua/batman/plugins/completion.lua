@@ -21,6 +21,10 @@ return {
         -- Select the [n]ext / [p]revious item
         ['<C-n>'] = { 'select_next', 'fallback_to_mappings' },
         ['<C-p>'] = { 'select_prev', 'fallback_to_mappings' },
+        ['<Down>'] = { 'select_next', 'fallback' },
+        ['<Up>'] = { 'select_prev', 'fallback' },
+        ['<C-j>'] = { 'select_next', 'fallback' },
+        ['<C-k>'] = { 'select_prev', 'fallback' },
 
         -- Scroll the documentation window [b]ack / [f]orward
         ['<C-b>'] = { 'scroll_documentation_up', 'fallback' },
