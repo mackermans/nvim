@@ -59,3 +59,6 @@ require('lazy').setup {
     },
   },
 }
+
+-- :LazyCooldown, also on `U` in the Lazy window
+require('batman.cooldown').setup()

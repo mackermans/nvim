@@ -41,7 +41,8 @@ stylua lua/
 **Plugin management (inside Neovim):**
 ```
 :Lazy          # Open plugin manager UI
-:Lazy sync     # Update and install plugins
+:LazyCooldown  # Update plugins to versions at least 14 days old (also `U` in the Lazy UI, so `<leader>lU`)
+:Lazy sync     # Update and install plugins (skips the cooldown)
 :Lazy clean    # Remove unused plugins
 ```
 
@@ -74,6 +75,8 @@ end
 Keep descriptions short and plain (no `[X]` mnemonics); which-key already shows the group name.
 
 **Plugin loading strategy:** Uses lazy.nvim's `event`, `cmd`, `keys` for lazy loading. Most plugins use `VeryLazy` event.
+
+**Plugin update cooldown:** `lua/batman/cooldown.lua` adds `:LazyCooldown` and replaces `U` in the Lazy UI. It records when commits and tags were first seen in `stdpath('state')/lazy-cooldown.json` and only updates to ones older than `M.days`. `u` (single plugin), `S` and `:Lazy update`/`sync` still go to the latest.
 
 **LSP configuration:** Uses modern `vim.lsp.config()` API (not deprecated lspconfig pattern). Per-server configs for:
 - `eslint` - ESLint with format on save
